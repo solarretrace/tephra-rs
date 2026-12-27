@@ -157,7 +157,7 @@ fn pattern_implies_failed_right() {
 
     assert_eq!(format!("{actual}"), "\
 error: expected pattern
- --> (0:0-0:7, bytes 0-7)
+ --> (0:4-0:7, bytes 4-7)
   | 
 0 | abc cdd
   |     ^^^ expected 'ABC', 'BXX', or 'XYC' pattern

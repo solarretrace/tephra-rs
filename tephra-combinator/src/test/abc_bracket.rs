@@ -107,7 +107,7 @@ fn recover_missing() {
 
     assert_eq!(format!("{actual}"), "\
 error: expected open bracket
- --> (0:0-0:5, bytes 0-5)
+ --> (0:1, byte 1)
   | 
 0 |  abc 
   |  \\ bracket expected here
@@ -141,7 +141,7 @@ fn recover_unmatched_open() {
 
     assert_eq!(format!("{actual}"), "\
 error: unmatched open bracket
- --> (0:0-0:11, bytes 0-11)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | [ab   bbb  
   | ^ this bracket is not closed
@@ -172,7 +172,7 @@ fn recover_unmatched_closed() {
 
     assert_eq!(format!("{actual}"), "\
 error: unmatched close bracket
- --> (0:0-0:5, bytes 0-5)
+ --> (0:4-0:5, bytes 4-5)
   | 
 0 |  abc]
   |     ^ this bracket has no matching open
@@ -203,7 +203,7 @@ fn recover_mismatched() {
 
     assert_eq!(format!("{actual}"), "\
 error: mismatched brackets
- --> (0:0-0:5, bytes 0-5)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | [abc,
   | ^ the bracket here
@@ -235,7 +235,7 @@ fn recover_unmatched_raw() {
 
     assert_eq!(format!("{actual}"), "\
 error: unmatched open bracket
- --> (0:0-0:11, bytes 0-11)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | [ab   bbb  
   | ^ this bracket is not closed
@@ -266,7 +266,7 @@ fn recover_unmatched_unrecoverable() {
 
     assert_eq!(format!("{actual}"), "\
 error: unmatched open bracket
- --> (0:0-0:11, bytes 0-11)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | [ab   bbb  
   | ^ this bracket is not closed
@@ -385,7 +385,7 @@ fn matching_both_first_fail() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: expected pattern
- --> (0:0-0:10, bytes 0-10)
+ --> (0:1-0:2, bytes 1-2)
   | 
 0 | [a  ][aac]
   |  ^ expected 'ABC', 'BXX', or 'XYC' pattern
@@ -422,7 +422,7 @@ fn matching_both_mismatch() {
 
     assert_eq!(format!("{actual}"), "\
 error: mismatched brackets
- --> (0:0-0:10, bytes 0-10)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | [abc,[aac]
   | ^ the bracket here

@@ -140,7 +140,7 @@ fn simple_not_failed() {
 
     assert_eq!(format!("{actual}"), "\
 error: unexpected token
- --> (0:0-0:8, bytes 0-8)
+ --> (0:0-0:1, bytes 0-1)
   | 
 0 | dabc dac
   | ^ expected DnfVec([Not(Var(Token(D)))]); found 'd'
@@ -259,7 +259,7 @@ fn pattern_right_failed() {
 
     assert_eq!(format!("{actual}"), "\
 error: expected pattern
- --> (0:0-0:7, bytes 0-7)
+ --> (0:4-0:7, bytes 4-7)
   | 
 0 | abc ddd
   |     ^^^ expected 'ABC', 'BXX', or 'XYC' pattern
@@ -287,7 +287,7 @@ fn pattern_right_failed_raw() {
 
     assert_eq!(format!("{actual}"), "\
 error: unexpected token
- --> (0:0-0:7, bytes 0-7)
+ --> (0:6-0:7, bytes 6-7)
   | 
 0 | abc ddd
   |       ^ expected 'c'; found 'd'
@@ -357,7 +357,7 @@ fn pattern_center_recover() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: expected pattern
- --> (0:0-0:4, bytes 0-4)
+ --> (0:1-0:3, bytes 1-3)
   | 
 0 | [ab]
   |  ^^ expected 'ABC', 'BXX', or 'XYC' pattern
@@ -396,7 +396,7 @@ fn pattern_center_recover_delayed() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: expected pattern
- --> (0:0-0:11, bytes 0-11)
+ --> (0:1-0:7, bytes 1-7)
   | 
 0 | [ab   bbb] 
   |  ^^^^^^ expected 'ABC', 'BXX', or 'XYC' pattern
