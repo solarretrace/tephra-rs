@@ -298,20 +298,25 @@ impl SpanDisplay {
             None       => ("", ""),
         };
 
+        // Point to the first error and keep the full lines for context below.
+        let location = self.highlights.iter()
+            .find_map(Highlight::error_span)
+            .unwrap_or(self.span);
+
         if color_enabled {
             writeln!(out, "{:width$}{} {}{}({})",
                 "",
                 "-->".bright_blue().bold(),
                 source_name,
                 sep,
-                self.span,
+                location,
                 width=self.gutter_width as usize)?;
         } else {
             writeln!(out, "{:width$}--> {}{}({})",
                 "",
                 source_name,
                 sep,
-                self.span,
+                location,
                 width=self.gutter_width as usize)?;
         }
 
@@ -475,4 +480,25 @@ pub enum RiserState {
     Waiting,
     Started,
     Ended,
+}
+
+/// An error's location can differ from both the source context and an earlier
+/// informational highlight. Columns and byte offsets need not coincide.
+#[test]
+fn error_location_with_context() {
+    use tephra_span::Pos;
+
+    let source = SourceTextRef::new("begin\n中? end").with_name("input");
+    let start = source.position_after_str(Pos::ZERO, "begin\n中").unwrap();
+    let error = Span::enclosing(start, source.next_position(start).unwrap());
+    let display = SpanDisplay::new(source, source.full_span())
+        .with_highlight(Highlight::new(Span::at(Pos::ZERO), "context"))
+        .with_highlight(Highlight::new(error, "unexpected token").with_error_type());
+
+    let mut output = String::new();
+    display.write_with_color_enablement(&mut output, source, false).unwrap();
+
+    assert_eq!(output.lines().next(), Some(" --> input:(1:2-1:3, bytes 9-10)"));
+    assert!(output.contains("0 | begin\n"));
+    assert!(output.contains("1 | 中? end\n  |   ^ unexpected token\n"));
 }

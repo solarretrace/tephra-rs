@@ -278,7 +278,7 @@ fn list_one_failed() {
 
     assert_eq!(format!("{actual}"), "\
 error: invalid item count
- --> (0:0-0:2, bytes 0-2)
+ --> (0:2, byte 2)
   | 
 0 |   
   |   \\ expected 1 item; found 0
@@ -346,7 +346,7 @@ fn bracket_list_one_failed() {
 
     assert_eq!(format!("{actual}"), "\
 error: invalid item count
- --> (0:0-0:2, bytes 0-2)
+ --> (0:1, byte 1)
   | 
 0 | []
   |  \\ expected 1 item; found 0
@@ -389,7 +389,7 @@ fn bracket_list_one_recovered() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: invalid item count
- --> (0:0-0:9, bytes 0-9)
+ --> (0:8, byte 8)
   | 
 0 | [       ]
   |         \\ expected 1 item; found 0
@@ -435,7 +435,7 @@ fn bracket_list_two_recovered_first() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: expected pattern
- --> (0:0-0:9, bytes 0-9)
+ --> (0:4, byte 4)
   | 
 0 | [   ,aac]
   |     \\ expected 'ABC', 'BXX', or 'XYC' pattern
@@ -518,7 +518,7 @@ fn bracket_list_missing_delimiter() {
     assert_eq!(errors.read().unwrap().len(), 1);
     assert_eq!(format!("{}", errors.write().unwrap().pop().unwrap()), "\
 error: incomplete parse
- --> (0:0-0:9, bytes 0-9)
+ --> (0:4-0:9, bytes 4-9)
   | 
 0 | [abc aac]
   |     ^^^^^ unexpected text
@@ -629,14 +629,14 @@ fn bracket_list_commas() {
     assert_eq!(errors.read().unwrap().len(), 5);
     assert_eq!(format!("{}", errors.read().unwrap().first().unwrap()), "\
 error: expected pattern
- --> (0:0-0:10, bytes 0-10)
+ --> (0:1, byte 1)
   | 
 0 | [,,,,,abc]
   |  \\ expected 'ABC', 'BXX', or 'XYC' pattern
 ");
     assert_eq!(format!("{}", errors.read().unwrap().last().unwrap()), "\
 error: expected pattern
- --> (0:0-0:10, bytes 0-10)
+ --> (0:5, byte 5)
   | 
 0 | [,,,,,abc]
   |      \\ expected 'ABC', 'BXX', or 'XYC' pattern

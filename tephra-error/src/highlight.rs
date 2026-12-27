@@ -96,6 +96,11 @@ impl Highlight {
         self
     }
 
+    /// Returns the highlighted span if this marks an error.
+    pub(in crate) fn error_span(&self) -> Option<Span> {
+        (self.message_type == MessageType::Error).then_some(self.span)
+    }
+
     /// Returns true if the highlight extends across multiple lines.
     #[must_use]
     pub fn is_multiline(&self) -> bool {

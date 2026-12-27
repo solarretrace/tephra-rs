@@ -207,7 +207,7 @@ fn initial_newline_ws_skip() {
 
     assert_eq!(format!("{actual}"), "\
 error: expected pattern
- --> (1:0-1:7, bytes 1-8)
+ --> (1:4-1:7, bytes 5-8)
   | 
 1 |     aaa
   |     ^^^ expected 'ABC', 'BXX', or 'XYC' pattern
